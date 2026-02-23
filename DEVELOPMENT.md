@@ -93,7 +93,7 @@ export const MODELS: ModelDefinition[] = [
 
 | Provider ID | API 格式 | Base URL |
 |-------------|----------|----------|
-| `aicodewith-gpt` | `openai-responses` | `https://api.aicodewith.com/chatgpt/v1` |
+| `aicodewith-gpt` | `openai` | `https://api.aicodewith.com/chatgpt/v1` |
 | `aicodewith-claude` | `anthropic-messages` | `https://api.aicodewith.com` |
 | `aicodewith-gemini` | `google-generative-ai` | `https://api.aicodewith.com/gemini_cli` |
 
@@ -280,13 +280,13 @@ curl -X POST https://api.aicodewith.com/v1/messages \
     "messages": [{"role": "user", "content": "Say hello"}]
   }'
 
-# 测试 GPT API（注意：使用 /responses 端点）
-curl -X POST https://api.aicodewith.com/chatgpt/v1/responses \
+# 测试 GPT API（使用 Chat Completions 格式）
+curl -X POST https://api.aicodewith.com/chatgpt/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $AICODEWITH_API_KEY" \
   -d '{
     "model": "gpt-5.3-codex",
-    "input": "Say hello"
+    "messages": [{"role": "user", "content": "Say hello"}]
   }'
 ```
 
@@ -306,26 +306,24 @@ openclaw agent --local --message "Hello"
 
 ### GPT API（重要）
 
-AICodewith GPT 使用 **OpenAI Responses API** 格式，**不是** Chat Completions：
+AICodewith GPT 使用 **OpenAI Chat Completions API** 格式（`openai`），支持多轮连续对话：
 
-| 属性 | Responses API | Chat Completions API |
-|------|---------------|---------------------|
-| 端点 | `/responses` | `/chat/completions` |
-| 请求字段 | `input` | `messages` |
-| OpenClaw API 类型 | `openai-responses` | `openai-completions` |
+| 属性 | Chat Completions API |
+|------|---------------------|
+| 端点 | `/chat/completions` |
+| 请求字段 | `messages` |
+| OpenClaw API 类型 | `openai` |
 
 ```typescript
 // 正确配置
 {
-  api: "openai-responses",  // ✓
+  api: "openai",  // ✓ 支持多轮对话
   baseUrl: "https://api.aicodewith.com/chatgpt/v1",
 }
-
-// 错误配置
-{
-  api: "openai-completions",  // ✗ 会导致 API 调用失败
-}
 ```
+
+> **注意**: 旧版本使用 `openai-responses` 格式（Responses API），该格式不支持
+> 连续对话，已在 v0.4.3 中更改为 `openai`。
 
 ### Claude API
 
@@ -363,8 +361,14 @@ Google Generative AI 格式：
 ### Q: GPT API 调用失败？
 
 **A**: 确认以下配置：
-1. API 类型必须是 `openai-responses`（不是 `openai-completions`）
+1. API 类型必须是 `openai`（不是 `openai-completions` 或 `openai-responses`）
 2. 不要添加 codex headers（`originator`, `user-agent`），会导致错误
+
+### Q: GPT Codex 不能连续对话？
+
+**A**: 确认 GPT provider 的 API 格式为 `openai`。旧版本使用 `openai-responses`
+（Responses API），该格式下 OpenClaw 不会在请求间传递对话历史，导致每次请求
+都是独立的。升级到 v0.4.3+ 并重新运行 `openclaw models auth login` 即可修复。
 
 ### Q: 如何查看已注册的 providers？
 
