@@ -90,6 +90,7 @@ describe("Model Registry", () => {
       expect(getModelById("claude-sonnet-4-5-20250929")).toBeDefined()
       expect(getModelById("claude-haiku-4-5-20251001")).toBeDefined()
       expect(getModelById("gemini-3-pro")).toBeDefined()
+      expect(getModelById("gemini-3.1-pro-preview")).toBeDefined()
     })
   })
 

@@ -272,6 +272,20 @@ export const MODELS: ModelDefinition[] = [
     limit: { context: 1048576, output: 65536 },
     modalities: { input: ["text", "image"], output: ["text"] },
   },
+  {
+    id: "gemini-3.1-pro-preview",
+    name: "Gemini 3.1 Pro Preview",
+    family: "gemini",
+    displayName: "Gemini 3.1 Pro Preview",
+    version: "3.1",
+    reasoning: false,
+    input: ["text", "image"] as const,
+    cost: DEFAULT_COST,
+    contextWindow: 1048576,
+    maxTokens: 65536,
+    limit: { context: 1048576, output: 65536 },
+    modalities: { input: ["text", "image"], output: ["text"] },
+  },
 ];
 
 export const PROVIDER_IDS = {

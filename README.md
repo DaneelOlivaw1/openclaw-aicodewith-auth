@@ -44,6 +44,7 @@ You will be prompted to enter your AICodewith API key.
 | Claude | `aicodewith-claude/claude-haiku-4-5-20251001` | Claude Haiku 4.5 (200K context) |
 | Claude | `aicodewith-claude/claude-opus-4-5-20251101` | Claude Opus 4.5 (200K context) |
 | Gemini | `aicodewith-gemini/gemini-3-pro` | Gemini 3 Pro (1M context) |
+| Gemini | `aicodewith-gemini/gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview (1M context) |
 
 ## Usage
 
