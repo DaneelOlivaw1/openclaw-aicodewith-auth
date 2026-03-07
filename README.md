@@ -36,7 +36,8 @@ You will be prompted to enter your AICodewith API key.
 
 | Provider | Model ID | Description |
 |----------|----------|-------------|
-| GPT | `aicodewith-gpt/gpt-5.2-codex` | GPT-5.2 Codex (400K context) |
+| GPT | `aicodewith-gpt/gpt-5.4` | GPT-5.4 (400K context) |
+| GPT | `aicodewith-gpt/gpt-5.3-codex` | GPT-5.3 Codex (400K context) |
 | GPT | `aicodewith-gpt/gpt-5.2` | GPT-5.2 (400K context) |
 | Claude | `aicodewith-claude/claude-opus-4-6-20260205` | Claude Opus 4.6 (200K context) |
 | Claude | `aicodewith-claude/claude-sonnet-4-6` | Claude Sonnet 4.6 (200K context) |
@@ -53,7 +54,7 @@ You will be prompted to enter your AICodewith API key.
 openclaw agent --message "Hello"
 
 # Use a specific model
-openclaw agent --model aicodewith-gpt/gpt-5.2-codex --message "Hello"
+openclaw agent --model aicodewith-gpt/gpt-5.4 --message "Hello"
 
 # List available models
 openclaw models list | grep aicodewith

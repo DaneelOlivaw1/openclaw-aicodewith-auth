@@ -112,14 +112,18 @@ export function migrateConfig(config: Record<string, unknown>): { config: Record
           const existingApiKey = existingProvider.apiKey;
           const newConfig = providerConfigs[providerId];
 
-          console.log(`[${PLUGIN_ID}] Updating provider config: ${providerId}`);
-          providers[providerId] = {
+          const desired: Record<string, unknown> = {
             baseUrl: newConfig.baseUrl,
             api: newConfig.api,
             models: newConfig.models,
             ...(existingApiKey ? { apiKey: existingApiKey } : {}),
           };
-          changed = true;
+
+          if (JSON.stringify(existingProvider) !== JSON.stringify(desired)) {
+            console.log(`[${PLUGIN_ID}] Updating provider config: ${providerId}`);
+            providers[providerId] = desired;
+            changed = true;
+          }
         }
       }
     }
