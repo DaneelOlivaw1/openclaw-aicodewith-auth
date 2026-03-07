@@ -12,6 +12,20 @@ const DEFAULT_COST = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 
 export const MODELS: ModelDefinition[] = [
   {
+    id: "gpt-5.4",
+    name: "GPT-5.4",
+    family: "gpt",
+    displayName: "GPT-5.4",
+    version: "5.4",
+    reasoning: false,
+    input: ["text", "image"] as const,
+    cost: DEFAULT_COST,
+    contextWindow: 400000,
+    maxTokens: 128000,
+    limit: { context: 400000, output: 128000 },
+    modalities: { input: ["text", "image"], output: ["text"] },
+  },
+  {
     id: "gpt-5.3-codex",
     name: "GPT-5.3 Codex",
     family: "gpt",
@@ -364,7 +378,7 @@ export const buildProviderConfigs = () => {
   return {
     [PROVIDER_ID_GPT]: {
       baseUrl: AICODEWITH_GPT_BASE_URL,
-      api: "openai-responses" as const,
+      api: "openai-completions" as const,
       models: gptModels,
     },
     [PROVIDER_ID_CLAUDE]: {

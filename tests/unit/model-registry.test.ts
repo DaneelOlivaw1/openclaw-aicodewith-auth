@@ -83,6 +83,7 @@ describe("Model Registry", () => {
     })
 
     it("finds all active models by their IDs", () => {
+      expect(getModelById("gpt-5.4")).toBeDefined()
       expect(getModelById("gpt-5.3-codex")).toBeDefined()
       expect(getModelById("gpt-5.2")).toBeDefined()
       expect(getModelById("claude-opus-4-6-20260205")).toBeDefined()
@@ -169,10 +170,11 @@ describe("Model Registry", () => {
       expect(modelIds).toContain("claude-haiku-4-5-20251001")
     })
 
-    it("GPT provider includes gpt-5.3-codex", () => {
+    it("GPT provider includes gpt-5.4 and gpt-5.3-codex", () => {
       const configs = buildProviderConfigs()
       const gptConfig = configs[PROVIDER_IDS.GPT]
       const modelIds = gptConfig.models.map(m => m.id)
+      expect(modelIds).toContain("gpt-5.4")
       expect(modelIds).toContain("gpt-5.3-codex")
       expect(modelIds).toContain("gpt-5.2")
     })
