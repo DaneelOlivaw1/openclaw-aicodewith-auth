@@ -378,7 +378,7 @@ export const buildProviderConfigs = () => {
   return {
     [PROVIDER_ID_GPT]: {
       baseUrl: AICODEWITH_GPT_BASE_URL,
-      api: "openai-completions" as const,
+      api: "openai-responses" as const,
       models: gptModels,
     },
     [PROVIDER_ID_CLAUDE]: {
